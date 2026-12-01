@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,203 +11,154 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f2f1ec;--card:#fff;--ink:#111;--mute:#5d5d57;--line:#d9d8d0;--yel:#ffd400;--ok:#0f7a3a;--bad:#b3261e;--warn:#8a5a00;--chip:#efeee8}
-@media(prefers-color-scheme:dark){:root{--bg:#111110;--card:#1c1c1a;--ink:#f3f3ef;--mute:#a5a59d;--line:#33332f;--ok:#4fd48a;--bad:#ff8a80;--warn:#ffcc66;--chip:#2a2a27}}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:760px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(4vw,12px) 48px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
-h1{font:800 26px/1.05 system-ui,sans-serif;margin:0;letter-spacing:-.3px}
-h1 span{background:var(--ink);color:var(--bg);padding:1px 7px;margin-right:6px;border-radius:3px}
-.status{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
-.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}.dot.wait{background:#e0a100}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
-.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px;border-bottom:2px dashed var(--line)}
-.step:last-child{border-bottom:0}
-.step.active{background:color-mix(in srgb,var(--yel) 22%,var(--card))}
-.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;background:var(--chip);color:var(--mute)}
-.step.active .num{background:var(--yel);color:#111}.step.done .num{background:var(--ink);color:var(--bg)}
-label.t{display:block;font-weight:800;font-size:18px;margin:4px 0 8px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-input{font:600 20px system-ui,sans-serif;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
-.row>input{flex:1 1 160px;width:auto}
-input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--yel)}
-input:disabled{opacity:.5}
-button{font:700 16px system-ui,sans-serif;min-height:52px;padding:0 16px;border-radius:6px;border:2px solid var(--ink);background:var(--card);color:var(--ink);white-space:nowrap;cursor:pointer}
-button.pri{background:var(--ink);color:var(--bg)}button.yel{background:var(--yel);color:#111;border-color:#111}
-button:disabled{opacity:.4}
-button.icon{display:inline-flex;align-items:center;gap:6px}button.icon svg{width:22px;height:22px}
-.locked{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.loctag{font-weight:800;font-size:24px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:4px;word-break:break-all}
-.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.qbox>label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:4px}
-.qrow{display:flex;gap:6px}.qrow input{text-align:center;padding:0 4px}
-.qrow button{min-width:48px;padding:0;font-size:24px}
-@media(max-width:400px){.qgrid{grid-template-columns:minmax(0,1fr)}}
-.hint{font-size:13px;color:var(--mute);margin-top:6px}
-.msg{min-height:24px;margin:12px 2px 0;font-weight:700}
+:root{--bg:#f2f1ec;--card:#fff;--ink:#111;--mute:#666;--line:#d6d5cd;--yel:#ffd400;--ok:#0f7a3a;--bad:#b3261e;--warn:#8a5a00}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+.app{display:flex;flex-direction:column;min-height:100dvh;max-width:520px;margin:0 auto}
+.top{background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px}
+.top h1{font-size:18px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h1 b{background:var(--yel);color:#111;padding:0 6px;border-radius:3px;margin-right:6px}
+.who{font-size:12px;color:#ccc;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#888;flex:none}
+.dot.on{background:#3ddc84}.dot.off{background:#ff6b5e}.dot.wait{background:#ffb300}
+.gear{width:40px;height:40px;border-radius:8px;border:1px solid #444;background:#222;color:#fff;display:grid;place-items:center;flex:none}
+.gear svg{width:20px;height:20px}
+main{flex:1;padding:12px 12px 0;display:flex;flex-direction:column;gap:10px}
+.f{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+.f.active{border-color:#111;box-shadow:0 0 0 3px var(--yel)}
+.f.done{opacity:.85}
+.f>label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:6px}
+.f>label i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e6e5de;color:#555;display:grid;place-items:center;font-size:13px}
+.f.active>label i{background:var(--yel);color:#111}.f.done>label i{background:#111;color:#fff}
+.in{display:flex;gap:8px}
+input{font:600 18px system-ui,sans-serif;height:48px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;flex:1}
+input:focus{outline:none;border-color:#111;background:#fff}
+input:disabled{opacity:.45}
+.cam{width:48px;height:48px;flex:none;border-radius:8px;border:2px solid #111;background:#fff;color:#111;display:grid;place-items:center}
+.cam svg{width:22px;height:22px}.cam:disabled{opacity:.35}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q2 small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:3px}
+.qr{display:flex;gap:4px}
+.qr input{text-align:center;padding:0 2px;font-size:20px}
+.qr button{width:40px;height:48px;flex:none;border-radius:8px;border:2px solid var(--line);background:#fff;color:#111;font-size:22px;font-weight:700}
+.qr button:disabled{opacity:.35}
+.msg{min-height:22px;font-weight:700;font-size:15px;text-align:center;padding:0 4px}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}.msg.warn{color:var(--warn)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
-h2{font-size:20px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px}
-.stat b{display:block;font-size:clamp(20px,6vw,28px);line-height:1.1}.stat small{color:var(--mute);font-size:13px}
-.tbl{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12px;color:var(--mute);padding:8px;border-bottom:1px solid var(--line);background:var(--chip)}
-td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:last-child td{border-bottom:0}
-.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.code{font-weight:700;word-break:break-all}
-.sync{font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px;background:#e0a100;color:#111;white-space:nowrap}
-.sync.ok{background:var(--chip);color:var(--ok)}
-td .del{min-height:36px;padding:0 10px;font-size:13px;border-color:var(--line)}
-td .del.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
-.empty{padding:24px 14px;text-align:center;color:var(--mute)}
-.modal{position:fixed;inset:0;background:rgb(0 0 0/.7);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.modal.on{display:flex}
-.sheet{background:var(--card);color:var(--ink);border-radius:10px;padding:16px;width:min(520px,100%);max-height:92vh;overflow:auto}
-.sheet h3{margin:0 0 10px;font-size:20px}
-#reader{width:100%;min-height:240px;background:#000;border-radius:6px;overflow:hidden}
-.sheet .f{margin-bottom:12px}.sheet .f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
-.sheet .f input{font-size:16px;height:48px}
-.sheet .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
-#cfgMsg{font-weight:700;font-size:14px;min-height:20px}
-#qrBox svg{width:min(300px,70vw);height:auto;display:block}
-#installBar{display:none;margin:0 0 12px;padding:10px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--yel);color:#111;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.foot{position:sticky;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(to top,var(--bg) 75%,transparent)}
+input[type=number]{-moz-appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#save{width:100%;height:58px;border-radius:10px;border:2px solid #111;background:var(--yel);color:#111;font:800 20px system-ui,sans-serif}
+#save:disabled{background:#e6e5de;color:#888;border-color:var(--line)}
+#installBar{display:none;margin:10px 12px 0;padding:8px 10px;border:2px solid #111;border-radius:8px;background:var(--yel);color:#111;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
 #installBar.on{display:flex}
-#installBar button{min-height:40px;background:#111;color:#fff;border-color:#111}
-@media print{body>*:not(#qrModal){display:none!important}#qrModal{position:static;background:none;display:flex!important}#qrModal .acts{display:none}#qrBox svg{width:12cm}}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 10px 2px 7em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:6.5em;margin-left:-6.5em;color:var(--mute);font-size:12px}.stack tr:last-child{border-bottom:0}}
+#installBar button{height:36px;padding:0 14px;border-radius:6px;border:0;background:#111;color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);background:var(--ok);color:#fff;font-weight:800;font-size:20px;padding:16px 22px;border-radius:12px;opacity:0;pointer-events:none;transition:.15s;text-align:center;z-index:30;max-width:88vw}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.modal{position:fixed;inset:0;background:rgb(0 0 0/.7);display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+.modal.on{display:flex}
+.sheet{background:#fff;color:#111;border-radius:12px;padding:16px;width:min(480px,100%);max-height:94dvh;overflow:auto}
+.sheet h3{font-size:19px;margin-bottom:10px}
+.sheet .fl{margin-bottom:10px}.sheet .fl label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.sheet .fl input{font-size:16px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.acts button{height:46px;padding:0 16px;border-radius:8px;border:2px solid #111;background:#fff;color:#111;font-weight:700;font-size:15px}
+.acts .pri{background:#111;color:#fff}.acts .yel{background:var(--yel)}
+#cfgMsg{font-weight:700;font-size:14px;min-height:20px}
+#reader{width:100%;min-height:220px;background:#000;border-radius:8px;overflow:hidden}
+.hint{font-size:13px;color:var(--mute);margin-top:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1><span>SCAN</span>Stock Entry</h1>
-    <div class="row" style="flex-wrap:nowrap">
-    <button id="qrBtn" type="button" aria-label="App ka QR">QR</button>
-    <button class="icon" id="gear" aria-label="Login / Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+<div class="app">
+  <div class="top">
+    <h1><b>SCAN</b>Stock</h1>
+    <span class="who"><i class="dot" id="dot"></i><span id="who"></span></span>
+    <button class="gear" id="gear" type="button" aria-label="Login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
+  </div>
+  <div id="installBar"><span>App install karo</span><button id="installBtn" type="button">Install</button></div>
+
+  <main>
+    <div class="f active" id="s1">
+      <label for="loc"><i>1</i>Location scan karo</label>
+      <div class="in">
+        <input type="text" id="loc" placeholder="Location" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
+        <button class="cam" data-cam="loc" type="button" aria-label="Camera se location scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+      </div>
     </div>
-  </header>
-  <div id="installBar"><span>Is app ko phone me install karo</span><button id="installBtn" type="button">Install</button></div>
-  <div class="status" id="who" style="margin-bottom:4px"></div>
-  <div class="status"><i class="dot" id="dot"></i><span id="stxt"></span></div>
 
-  <div class="card">
-    <div class="step active" id="s1"><div class="num">1</div><div>
-      <label class="t" for="loc">Location scan karo</label>
-      <div class="row" id="locEdit">
-        <input type="text" id="loc" placeholder="e.g. HDR-AA-02-A-01" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="next">
-        <button class="icon" data-cam="loc" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Scan</button>
-        <button class="pri" id="locOk" type="button">Set</button>
-      </div>
-      <div class="locked" id="locShow" hidden><span class="loctag" id="locTag"></span><button id="locChange" type="button">Change</button></div>
-    </div></div>
-
-    <div class="step" id="s2"><div class="num">2</div><div>
-      <label class="t" for="code">Barcode scan karo</label>
-      <div class="row">
+    <div class="f" id="s2">
+      <label for="code"><i>2</i>Item barcode scan karo</label>
+      <div class="in">
         <input type="text" id="code" placeholder="Barcode" autocomplete="off" spellcheck="false" enterkeyhint="next" disabled>
-        <button class="icon" data-cam="code" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Scan</button>
+        <button class="cam" data-cam="code" type="button" aria-label="Camera se barcode scan" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
       </div>
-    </div></div>
+    </div>
 
-    <div class="step" id="s3"><div class="num">3</div><div>
-      <label class="t">Quantity daalo</label>
-      <div class="qgrid">
-        <div class="qbox"><label for="qty">Loose qty</label>
-          <div class="qrow"><button data-step="qty:-1" type="button" disabled>−</button><input type="number" id="qty" inputmode="numeric" min="0" value="0" enterkeyhint="next" disabled><button data-step="qty:1" type="button" disabled>+</button></div></div>
-        <div class="qbox"><label for="box">Box</label>
-          <div class="qrow"><button data-step="box:-1" type="button" disabled>−</button><input type="number" id="box" inputmode="numeric" min="0" value="0" enterkeyhint="done" disabled><button data-step="box:1" type="button" disabled>+</button></div></div>
+    <div class="f" id="s3">
+      <label><i>3</i>Quantity</label>
+      <div class="q2">
+        <div><small>Loose</small><div class="qr"><button data-step="qty:-1" type="button" disabled>−</button><input type="number" id="qty" inputmode="numeric" min="0" placeholder="0" enterkeyhint="next" disabled><button data-step="qty:1" type="button" disabled>+</button></div></div>
+        <div><small>Box</small><div class="qr"><button data-step="box:-1" type="button" disabled>−</button><input type="number" id="box" inputmode="numeric" min="0" placeholder="0" enterkeyhint="done" disabled><button data-step="box:1" type="button" disabled>+</button></div></div>
       </div>
-      <button class="yel" id="save" type="button" disabled style="width:100%;margin-top:10px">Save entry</button>
-    </div></div>
-  </div>
-  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </div>
 
-  <div class="bar"><h2>Is device ki entries</h2>
-    <div class="row"><button class="pri" id="xls" type="button">Download Excel</button><button id="syncBtn" type="button">Sync</button></div></div>
-  <div class="stats">
-    <div class="stat"><b id="stRows">0</b><small>Entries</small></div>
-    <div class="stat"><b id="stBox">0</b><small>Total box</small></div>
-    <div class="stat"><b id="stQty">0</b><small>Total loose</small></div>
-  </div>
-  <div class="tbl"><table class="stack">
-    <thead><tr><th>Time</th><th>Location</th><th>Barcode</th><th class="n">Box</th><th class="n">Loose</th><th></th><th></th></tr></thead>
-    <tbody id="tb"></tbody></table>
-    <div class="empty" id="empty">Abhi koi entry nahi. Location scan karke shuru karo.</div></div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <div class="foot"><button id="save" type="button" disabled>Submit</button></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <div class="modal" id="camModal"><div class="sheet">
   <h3>Barcode camera ke saamne rakho</h3>
   <div id="reader"></div>
   <div class="hint" id="camHint">Camera khul raha hai…</div>
   <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
-  <div class="acts"><button class="yel" id="camPhoto" type="button" hidden>Photo se scan</button><button id="camClose" type="button">Band karo</button></div>
+  <div class="acts"><button class="yel" id="camPhoto" type="button">Photo se scan</button><button id="camClose" type="button">Band karo</button></div>
 </div></div>
 
 <div class="modal" id="cfgModal"><div class="sheet">
   <h3>Login</h3>
-  <div class="f" id="urlField"><label for="cfgUrl">Google Sheet Web App URL</label><input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
-  <div class="f"><label for="cfgUser">User ID</label><input id="cfgUser" type="text" placeholder="e.g. U01" autocomplete="username" autocapitalize="characters"></div>
-  <div class="f"><label for="cfgPin">PIN</label><input id="cfgPin" type="password" inputmode="numeric" placeholder="4 digit PIN" autocomplete="current-password"></div>
-  <div class="f"><label for="cfgDev">Device ka naam (optional)</label><input id="cfgDev" type="text" placeholder="e.g. HHD-1" autocomplete="off"></div>
+  <div class="fl" id="urlField"><label for="cfgUrl">Google Sheet Web App URL</label><input id="cfgUrl" type="url" autocomplete="off"></div>
+  <div class="fl"><label for="cfgUser">User ID</label><input id="cfgUser" type="text" placeholder="e.g. U01" autocomplete="username" autocapitalize="characters"></div>
+  <div class="fl"><label for="cfgPin">PIN</label><input id="cfgPin" type="password" inputmode="numeric" placeholder="4 digit PIN" autocomplete="current-password"></div>
+  <div class="fl"><label for="cfgDev">Device ka naam (optional)</label><input id="cfgDev" type="text" placeholder="e.g. HHD-1" autocomplete="off"></div>
   <div id="cfgMsg"></div>
   <div class="acts"><button id="cfgClose" type="button">Cancel</button><button class="pri" id="cfgSave" type="button">Login</button></div>
-</div></div>
-
-<div class="modal" id="qrModal"><div class="sheet" style="text-align:center">
-  <h3>Is QR ko scan karke app kholo</h3>
-  <div id="qrBox" style="background:#fff;padding:12px;border-radius:8px;display:inline-block;max-width:100%"></div>
-  <p class="hint" id="qrLink" style="word-break:break-all"></p>
-  <div class="acts" style="justify-content:center"><button id="qrCopy" type="button">Link copy</button><button id="qrPrint" type="button">Print</button><button class="pri" id="qrClose" type="button">Band karo</button></div>
 </div></div>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 <script>
 {
-/* Google Sheet backend (Apps Script Web App). Users ko sirf User ID aur PIN daalna padega. */
+/* Google Sheet backend (Apps Script Web App) */
 const APP_URL='https://script.google.com/macros/s/AKfycbyDHPkruUhBRoiwtMGo8kseGOH6EpVFBCMKSRMmDtdDxJM_R_YsM0P_2G4C2NkSPsNxLw/exec';
-const XLSX_URL='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-const QR_URL='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const K_ROWS='ss_rows_v2',K_DEL='ss_del_v2',K_CFG='ss_cfg_v2';
+const K_ROWS='ss_rows_v2',K_CFG='ss_cfg_v2';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let rows=load(K_ROWS,[]),dels=load(K_DEL,[]),cfg=load(K_CFG,{url:'',user:'',pin:'',name:'',dev:''});
+let rows=load(K_ROWS,[]),cfg=load(K_CFG,{url:'',user:'',pin:'',name:'',dev:''});
 if(APP_URL)cfg.url=APP_URL;
-let loc='',pendingDel=null,syncing=false;
+let loc='',syncing=false;
 const p2=n=>String(n).padStart(2,'0');
 const dStr=ts=>{const d=new Date(ts);return `${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`};
 const tStr=ts=>{const d=new Date(ts);return `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
 
 /* ---------- ui ---------- */
-let msgT;function say(t,k){const m=$('msg');m.textContent=t;m.className='msg '+(k||'');clearTimeout(msgT);if(k==='ok')msgT=setTimeout(()=>m.textContent='',4000)}
+let msgT;function say(t,k){const m=$('msg');m.textContent=t;m.className='msg '+(k||'');clearTimeout(msgT);if(t)msgT=setTimeout(()=>{m.textContent=''},5000)}
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1200)}
 function buzz(){try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}}
-function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=1500;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch(e){}}
+function beep(f){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f||1500;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.09)}catch(e){}}
 function status(){
-  const pend=rows.filter(r=>!r.synced).length+dels.length;
-  $('who').textContent=cfg.user?`Login: ${cfg.user} - ${cfg.name}`:'';
-  if(!cfg.url||!cfg.user){$('dot').className='dot off';$('stxt').textContent='Login nahi hai. ⚙ dabake User ID aur PIN daalo.';return}
-  if(!navigator.onLine){$('dot').className='dot wait';$('stxt').textContent=`Offline: ${pend} entry phone me save hai, internet aate hi Sheet me chali jayengi.`;return}
-  if(pend){$('dot').className='dot wait';$('stxt').textContent=`${pend} entry Sheet me bhejna baaki…`;return}
-  $('dot').className='dot on';$('stxt').textContent='Sab entries Google Sheet me save hain.';
+  const pend=rows.filter(r=>!r.synced).length;
+  $('who').textContent=cfg.user?(cfg.name||cfg.user)+(pend?` · ${pend} baaki`:''):'Login karo';
+  $('dot').className='dot '+(!cfg.user?'off':(!navigator.onLine||pend)?'wait':'on');
 }
-function render(){
-  $('stRows').textContent=rows.length;
-  $('stBox').textContent=rows.reduce((s,r)=>s+r.box,0);
-  $('stQty').textContent=rows.reduce((s,r)=>s+r.loose,0);
-  $('empty').hidden=rows.length>0;
-  $('tb').innerHTML=rows.slice(0,150).map(r=>`<tr><td data-l="Time">${esc(tStr(r.ts).slice(0,5))}</td><td data-l="Location">${esc(r.loc)}</td><td class="code" data-l="Barcode">${esc(r.code)}</td><td class="n" data-l="Box">${r.box}</td><td class="n" data-l="Loose">${r.loose}</td><td data-l="Sheet"><span class="sync ${r.synced?'ok':''}">${r.synced?'✓ Sheet':'Pending'}</span></td><td class="n" data-l=""><button class="del${pendingDel===r.id?' sure':''}" data-del="${esc(r.id)}" type="button">${pendingDel===r.id?'Pakka?':'Delete'}</button></td></tr>`).join('');
-  status();
-}
+let focusTimers=[];
 function focusField(id,sel){
+  focusTimers.forEach(clearTimeout);focusTimers=[];
   const el=$(id);if(!el||el.disabled)return;
-  // kuch HHD/WebView me pehli focus() miss ho jaati hai, isliye 3 baar try
-  [0,60,250].forEach(d=>setTimeout(()=>{if(document.activeElement!==el&&!el.disabled&&!document.querySelector('.modal.on')){el.focus({preventScroll:false});if(sel)try{el.select()}catch(e){}}},d));
+  focusTimers=[0,60,250].map(d=>setTimeout(()=>{if(document.activeElement!==el&&!el.disabled&&!document.querySelector('.modal.on')){el.focus();if(sel)try{el.select()}catch(e){}}},d));
 }
 function step(n){
   ['s1','s2','s3'].forEach((id,i)=>{$(id).classList.toggle('active',i+1===n);$(id).classList.toggle('done',i+1<n)});
@@ -217,11 +168,9 @@ function step(n){
   document.querySelectorAll('[data-step]').forEach(b=>b.disabled=!on3);
   focusField({1:'loc',2:'code',3:'qty'}[n],n===3);
 }
+function fresh(){loc='';['loc','code','qty','box'].forEach(id=>$(id).value='');step(1)}
 
-/* ---------- scanner auto-next ----------
-   Scanner gun / HHD scan karte hi agla step khul jaata hai, chahe scanner Enter bheje ya na bheje:
-   - Enter ya Tab aaye to turant
-   - warna scanner ki tez typing pehchaan ke, ruk jaane ke 250ms baad apne aap */
+/* ---------- scanner auto-next (Enter/Tab ho ya na ho) ---------- */
 function scanField(el,done){
   let last=0,burst=0,prev=0,timer=null;
   const fire=()=>{clearTimeout(timer);timer=null;burst=0;const v=el.value.replace(/[\r\n\t]+/g,'').trim();if(v&&!el.disabled)done(v)};
@@ -230,9 +179,7 @@ function scanField(el,done){
     const v=el.value;
     if(/[\r\n\t]/.test(v)){el.value=v.replace(/[\r\n\t]+/g,'');fire();return}
     const now=Date.now(),added=v.length-prev;prev=v.length;
-    if(added>=3)burst+=added;                 // poora code ek saath aaya (DataWedge / paste)
-    else if(added>0&&now-last<80)burst+=added; // bahut tez typing = scanner
-    else burst=added>0?1:0;                   // insaan ki typing
+    if(added>=3)burst+=added;else if(added>0&&now-last<80)burst+=added;else burst=added>0?1:0;
     last=now;clearTimeout(timer);
     if(burst>=4)timer=setTimeout(fire,250);
   });
@@ -241,15 +188,12 @@ function scanField(el,done){
 
 /* ---------- flow ---------- */
 function setLoc(v){v=String(v).trim();if(!v){say('Pehle location scan karo.','bad');return}
-  loc=v;$('locTag').textContent=v;$('locEdit').hidden=true;$('locShow').hidden=false;say('Location: '+v,'ok');buzz();beep();step(2)}
-$('locOk').onclick=()=>setLoc($('loc').value);
+  loc=v;$('loc').value=v;say('');buzz();beep();step(2)}
 scanField($('loc'),setLoc);
-$('locChange').onclick=()=>{loc='';$('loc').value='';$('code').value='';$('locEdit').hidden=false;$('locShow').hidden=true;say('');step(1)};
+$('loc').addEventListener('input',()=>{if(loc&&$('loc').value.trim()!==loc){loc='';$('code').value='';step(1)}});
 function setCode(v){v=String(v).trim();if(!v){say('Barcode khali hai.','bad');return}
-  if(v===loc){$('code').value='';say('Ye to location ka code hai. Ab product ka barcode scan karo.','warn');return step(2)}
-  $('code').value=v;const prev=rows.filter(r=>r.loc===loc&&r.code===v);
-  if(prev.length)say(`Dhyan do: ye barcode is location pe pehle bhi scan hua hai (Box ${prev.reduce((s,r)=>s+r.box,0)}, Loose ${prev.reduce((s,r)=>s+r.loose,0)}).`,'warn');else say('');
-  buzz();beep();$('qty').value=0;$('box').value=0;step(3)}
+  if(v===loc){$('code').value='';say('Ye location ka code hai. Item ka barcode scan karo.','warn');return step(2)}
+  $('code').value=v;say('');buzz();beep();$('qty').value='';$('box').value='';step(3)}
 scanField($('code'),setCode);
 $('code').addEventListener('input',()=>{if(!$('code').value.trim())step(2)});
 document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const[f,d]=b.dataset.step.split(':');$(f).value=Math.max(0,(parseInt($(f).value)||0)+Number(d))}));
@@ -258,65 +202,56 @@ $('box').addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.pr
 $('save').onclick=save;
 function save(){
   const code=$('code').value.trim(),q=Number($('qty').value||0),bx=Number($('box').value||0);
-  if(!cfg.user){say('Pehle login karo (⚙).','bad');openCfg();return}
+  if(!cfg.user){say('Pehle login karo.','bad');openCfg();return}
   if(!loc){say('Pehle location scan karo.','bad');return step(1)}
-  if(!code){say('Barcode scan karo.','bad');return step(2)}
+  if(!code){say('Item barcode scan karo.','bad');return step(2)}
   const ok=n=>Number.isInteger(n)&&n>=0;
   if(!ok(q)||!ok(bx)){say('Loose aur Box me sirf poore number daalo.','bad');return step(3)}
-  if(!q&&!bx){say('Loose ya Box me se kam se kam ek me quantity daalo.','bad');return step(3)}
-  const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts:Date.now(),loc,code,box:bx,loose:q,user:cfg.user,synced:false};
-  rows.unshift(r);
-  if(rows.length>2000){let c=0;rows=rows.filter(x=>!x.synced||++c<=1500)}
+  if(!q&&!bx){say('Loose ya Box me quantity daalo.','bad');return step(3)}
+  rows.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),ts:Date.now(),loc,code,box:bx,loose:q,user:cfg.user,synced:false});
+  rows=rows.filter(r=>!r.synced);   // sheet me ja chuki entries phone me nahi rakhni
   store(K_ROWS,rows);
-  say(`Saved ✓  ${loc} · ${code} · Box ${bx} · Loose ${q}`,'ok');buzz();beep();
-  $('code').value='';$('qty').value=0;$('box').value=0;step(2);render();sync();
+  buzz();beep(1800);toast('✓ Saved');say('');
+  fresh();status();sync();
 }
-$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
-  if(pendingDel!==id){pendingDel=id;render();setTimeout(()=>{if(pendingDel===id){pendingDel=null;render()}},3500);return}
-  pendingDel=null;const r=rows.find(x=>x.id===id);rows=rows.filter(x=>x.id!==id);
-  if(r&&r.synced){dels.push(id);store(K_DEL,dels)}
-  store(K_ROWS,rows);render();say('Entry delete ho gayi.','ok');sync()});
 
-/* ---------- sync to Google Sheet ---------- */
+/* ---------- sync to Google Sheet (background) ---------- */
 async function post(body){
   const res=await fetch(cfg.url,{method:'POST',body:JSON.stringify({...body,user:cfg.user,pin:cfg.pin})});
   const j=await res.json();if(!j.ok)throw new Error(j.error||'error');return j;
 }
 async function sync(){
   if(syncing||!cfg.url||!cfg.user||!navigator.onLine){status();return}
+  const pend=rows.filter(r=>!r.synced).slice(0,200);
+  if(!pend.length){status();return}
   syncing=true;
   try{
-    const pend=rows.filter(r=>!r.synced).slice(0,200);
-    if(pend.length){
-      const j=await post({action:'add',rows:pend.map(r=>({id:r.id,date:dStr(r.ts),time:tStr(r.ts),loc:r.loc,code:r.code,box:r.box,loose:r.loose,device:cfg.dev}))});
-      const got=new Set(j.ids);rows.forEach(r=>{if(got.has(r.id))r.synced=true});store(K_ROWS,rows);
-    }
-    if(dels.length){const j=await post({action:'delete',ids:dels.slice()});const got=new Set(j.ids);dels=dels.filter(d=>!got.has(d));store(K_DEL,dels)}
-  }catch(e){if(/PIN/.test(e.message))say('User ID ya PIN ab valid nahi hai. Dobara login karo.','bad')}
-  finally{syncing=false;render();if(rows.some(r=>!r.synced)&&navigator.onLine&&cfg.url&&cfg.user)setTimeout(sync,8000)}
+    const j=await post({action:'add',rows:pend.map(r=>({id:r.id,date:dStr(r.ts),time:tStr(r.ts),loc:r.loc,code:r.code,box:r.box,loose:r.loose,device:cfg.dev}))});
+    const got=new Set(j.ids);rows=rows.filter(r=>!got.has(r.id));store(K_ROWS,rows);
+  }catch(e){if(/PIN/.test(e.message))say('User ID ya PIN valid nahi. Dobara login karo.','bad')}
+  finally{syncing=false;status();if(rows.length&&navigator.onLine&&cfg.user)setTimeout(sync,8000)}
 }
-$('syncBtn').onclick=()=>{if(!cfg.url||!cfg.user){openCfg();return}say('Sync ho raha hai…');sync().then(()=>say(rows.some(r=>!r.synced)?'Kuch entries abhi baaki hain.':'Sab entries Sheet me hain ✓',rows.some(r=>!r.synced)?'warn':'ok'))};
 addEventListener('online',sync);addEventListener('offline',status);setInterval(sync,30000);
 
 /* ---------- camera ---------- */
 let qr=null,camFor='code';
 document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>openCam(b.dataset.cam)));
 async function openCam(f){
-  camFor=f;$('camModal').classList.add('on');$('camHint').textContent='Camera khul raha hai…';$('camPhoto').hidden=false;
-  if(!window.Html5Qrcode){$('camHint').textContent='Camera scanner load nahi hua. Ek baar internet on karke app kholo, ya "Photo se scan" dabao.';return}
+  camFor=f;$('camModal').classList.add('on');$('camHint').textContent='Camera khul raha hai…';
+  if(!window.Html5Qrcode){$('camHint').textContent='Camera scanner load nahi hua. "Photo se scan" dabao.';return}
   try{
     qr=new Html5Qrcode('reader',{verbose:false,experimentalFeatures:{useBarCodeDetectorIfSupported:true}});
     await qr.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(h,w)*.45)})},txt=>{closeCam();onScanned(txt)},()=>{});
-    $('camHint').textContent='Barcode ko box ke andar laao. Scan hote hi apne aap agla step khulega.';
+    $('camHint').textContent='Barcode ko box ke andar laao.';
   }catch(e){$('camHint').textContent='Live camera nahi khula. Camera permission do, ya "Photo se scan" dabao.'}
 }
-function onScanned(txt){if(camFor==='loc'){$('loc').value=txt;setLoc(txt)}else setCode(txt)}
+function onScanned(txt){if(camFor==='loc')setLoc(txt);else setCode(txt)}
 $('camPhoto').onclick=()=>{$('camFile').value='';$('camFile').click()};
 $('camFile').addEventListener('change',async()=>{
   const f=$('camFile').files[0];if(!f)return;$('camHint').textContent='Photo padh raha hoon…';
   try{if(qr){try{if(qr.isScanning)await qr.stop()}catch(e){}}else qr=new Html5Qrcode('reader',{verbose:false});
     const txt=await qr.scanFile(f,false);closeCam();onScanned(txt)}
-  catch(e){$('camHint').textContent='Barcode nahi padh paaya. Paas se, seedhi aur saaf photo lo, ya type kar do.'}
+  catch(e){$('camHint').textContent='Barcode nahi padh paaya. Paas se saaf photo lo, ya type kar do.'}
 });
 async function closeCam(){$('camModal').classList.remove('on');if(qr){try{if(qr.isScanning)await qr.stop();qr.clear()}catch(e){}qr=null}}
 $('camClose').onclick=()=>{closeCam();step(camFor==='loc'?1:2)};
@@ -332,56 +267,25 @@ $('cfgSave').onclick=async()=>{
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u))return bad('URL "https://script.google.com/…/exec" jaisa hona chahiye.');
   if(!id||!pin)return bad('User ID aur PIN dono daalo.');
   if(!navigator.onLine)return bad('Login ke liye internet chahiye.');
-  if(cfg.user&&cfg.user!==id&&rows.some(r=>!r.synced))return bad(`Pehle ${cfg.user} ki pending entries Sync karo, phir user badlo.`);
+  if(cfg.user&&cfg.user!==id&&rows.length)return bad(`Pehle ${cfg.user} ki ${rows.length} entry Sheet me jaane do (internet on rakho), phir user badlo.`);
   m.style.color='';m.textContent='Check kar raha hoon…';
   try{
     const j=await (await fetch(`${u}?user=${encodeURIComponent(id)}&pin=${encodeURIComponent(pin)}`)).json();
     if(!j.ok)return bad(j.error||'Login nahi hua.');
     cfg={url:u,user:j.user.id,pin,name:j.user.name,dev:$('cfgDev').value.trim()};store(K_CFG,cfg);
-    $('cfgModal').classList.remove('on');render();say('Welcome '+j.user.name+' ✓','ok');sync();step(loc?2:1);
+    $('cfgModal').classList.remove('on');status();toast('Welcome '+j.user.name);sync();fresh();
   }catch(e){bad('Sheet se connect nahi hua. Internet check karo.')}
 };
-
-/* ---------- app QR (is app ka apna link) ---------- */
-const appLink=()=>location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
-function loadLib(src,glob){return new Promise((ok,no)=>{if(window[glob])return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-$('qrBtn').onclick=async()=>{
-  $('qrModal').classList.add('on');$('qrLink').textContent=appLink();
-  try{await loadLib(QR_URL,'qrcode');const q=qrcode(0,'M');q.addData(appLink());q.make();$('qrBox').innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}
-  catch(e){$('qrBox').textContent='QR banane ke liye ek baar internet chahiye.'}
-};
-$('qrClose').onclick=()=>{$('qrModal').classList.remove('on');step(loc?2:1)};
-$('qrPrint').onclick=()=>{try{window.print()}catch(e){}};
-$('qrCopy').onclick=async()=>{try{await navigator.clipboard.writeText(appLink());say('Link copy ho gaya.','ok')}catch(e){say('Link: '+appLink())}};
 
 /* ---------- install button ---------- */
 let deferredInstall=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBar').classList.add('on')});
 $('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$('installBar').classList.remove('on')};
-addEventListener('appinstalled',()=>{$('installBar').classList.remove('on');say('App install ho gayi ✓','ok')});
-
-/* ---------- excel ---------- */
-$('xls').onclick=async()=>{
-  try{
-    let data;
-    if(cfg.url&&cfg.user&&navigator.onLine){
-      say('Sheet se saara data la raha hoon…');
-      try{const j=await (await fetch(`${cfg.url}?action=list&user=${encodeURIComponent(cfg.user)}&pin=${encodeURIComponent(cfg.pin)}`)).json();if(j.ok)data=j.rows.map(r=>({Date:r.date,Time:r.time,Location:r.loc,Barcode:r.code,Box:r.box,'Loose Qty':r.loose,User:r.user,Device:r.device}))}catch(e){}
-    }
-    if(!data)data=rows.slice().reverse().map(r=>({Date:dStr(r.ts),Time:tStr(r.ts),Location:r.loc,Barcode:r.code,Box:r.box,'Loose Qty':r.loose,User:r.user||cfg.user,Device:cfg.dev}));
-    if(!data.length){say('Download ke liye koi data nahi.','bad');return}
-    await loadLib(XLSX_URL,'XLSX');const X=window.XLSX,wb=X.utils.book_new();
-    const ws=X.utils.json_to_sheet(data.map((r,i)=>({'S.No':i+1,...r,Barcode:String(r.Barcode)})));
-    ws['!cols']=[{wch:6},{wch:11},{wch:9},{wch:16},{wch:22},{wch:7},{wch:10},{wch:16},{wch:12}];X.utils.book_append_sheet(wb,ws,'Scans');
-    const m=new Map();data.forEach(r=>{const k=r.Location+'\u0000'+r.Barcode;const o=m.get(k)||{Location:r.Location,Barcode:String(r.Barcode),'Total Box':0,'Total Loose':0};o['Total Box']+=Number(r.Box)||0;o['Total Loose']+=Number(r['Loose Qty'])||0;m.set(k,o)});
-    const ws2=X.utils.json_to_sheet([...m.values()].sort((a,b)=>String(a.Location).localeCompare(b.Location)));ws2['!cols']=[{wch:16},{wch:22},{wch:10},{wch:11}];X.utils.book_append_sheet(wb,ws2,'Summary');
-    const d=new Date();X.writeFile(wb,`Stock-Scan-${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.xlsx`);
-    say(`Excel download ho gaya (${data.length} entries).`,'ok');
-  }catch(e){say('Excel nahi bana. Internet on karke dobara try karo.','bad')}
-};
+addEventListener('appinstalled',()=>$('installBar').classList.remove('on'));
 
 /* ---------- boot ---------- */
-render();step(1);sync();
+rows=rows.filter(r=>!r.synced);store(K_ROWS,rows);
+status();step(1);sync();
 if(!cfg.user)setTimeout(openCfg,400);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

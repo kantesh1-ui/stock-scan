@@ -1,4 +1,4 @@
-const C = 'stockscan-v3';
+const C = 'stockscan-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
